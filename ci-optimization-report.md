@@ -3,7 +3,7 @@
 ## Checklist
 
 - [x] Read the repository guidance, workflows, and scripts they call. Record the baseline.
-- [ ] Implement change detection and pull request verification.
+- [x] Gate Build, Cypress, Jest, Knip and Empty String Check on changed paths.
 - [ ] Scope deploy and release work and review runner costs.
 - [ ] Run local validation and record examples, savings, and owner follow-up.
 

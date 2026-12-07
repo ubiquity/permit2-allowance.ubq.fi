@@ -1,0 +1,44 @@
+name: CI changes
+
+on:
+  workflow_call:
+    outputs:
+      build:
+        value: ${{ jobs.changes.outputs.build }}
+      cypress:
+        value: ${{ jobs.changes.outputs.cypress }}
+      jest:
+        value: ${{ jobs.changes.outputs.jest }}
+      knip:
+        value: ${{ jobs.changes.outputs.knip }}
+      empty_strings:
+        value: ${{ jobs.changes.outputs.empty_strings }}
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_type == 'branch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      build: ${{ steps.paths.outputs.build }}
+      cypress: ${{ steps.paths.outputs.cypress }}
+      jest: ${{ steps.paths.outputs.jest }}
+      knip: ${{ steps.paths.outputs.knip }}
+      empty_strings: ${{ steps.paths.outputs.empty_strings }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Classify changed paths
+        id: paths
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash .github/actions/changes/changes.sh
