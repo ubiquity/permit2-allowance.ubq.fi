@@ -6,6 +6,10 @@ on:
     branches:
       - main
 
+concurrency:
+  group: ${{ github.workflow }}-main
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pull-requests: write
@@ -13,6 +17,7 @@ permissions:
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: googleapis/release-please-action@v4
         with:
