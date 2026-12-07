@@ -1,12 +1,28 @@
 name: Conventional Commits
 
 on:
+  pull_request:
   push:
+    branches: [development]
+    tags: ['**']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   conventional-commits:
     name: Conventional Commits
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
-      - uses: ubiquity/action-conventional-commits@master
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Check commit message
+        run: node .github/check-conventional-commit.mjs
