@@ -4,7 +4,20 @@ on:
   push:
     branches-ignore:
       - dist/**
+    paths-ignore:
+      - README.md
+      - AGENTS.md
+      - ci-optimization-report.md
+      - 'docs/**/*.md'
+      - 'tests/**'
+      - jest.config.json
+      - 'cypress/**'
+      - cypress.config.ts
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   deploy:

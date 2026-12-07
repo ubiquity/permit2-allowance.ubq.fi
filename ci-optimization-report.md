@@ -4,7 +4,7 @@
 
 - [x] Read the repository guidance, workflows, and scripts they call. Record the baseline.
 - [x] Gate Build, Cypress, Jest, Knip and Empty String Check on changed paths.
-- [ ] Scope deploy and release work and review runner costs.
+- [x] Scope deploy and release work, remove duplicate push verification, and configure timeouts and caching.
 - [ ] Run local validation and record examples, savings, and owner follow-up.
 
 ## Baseline inventory
